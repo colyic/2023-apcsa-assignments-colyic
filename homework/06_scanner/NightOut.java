@@ -13,8 +13,14 @@ public class NightOut {
         System.out.print("How much does dinner usually cost?");
         double iceCream = input.nextDouble();
 
+        dinner = dinner + (dinner * 2);
+        laserTag *= 2;
+        iceCream = iceCream + (iceCream * 1/3);
 
+        System.out.println("Dinner: " + dinner);
+        System.out.println("Laser Tag: " + laserTag);
+        System.out.println("Ice Cream: " + iceCream);
 
-        
+        input.close();
     }
 }

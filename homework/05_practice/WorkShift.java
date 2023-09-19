@@ -5,5 +5,6 @@ public class WorkShift {
         int seconds = 16;
         
         seconds += (minutes * 60) + (hours * 60 * 60);
+        System.out.println(seconds);
     }
 }

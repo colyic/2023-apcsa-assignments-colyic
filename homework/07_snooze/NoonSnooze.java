@@ -13,12 +13,14 @@ public class NoonSnooze {
         String am_pm;
 
         if (hours % 24 < 12) {
-            am_pm = "pm";
-        } else {
             am_pm = "am";
+        } else {
+            am_pm = "pm";
         }
 
-        if (hours > 12) {
+        if (hours > 12 && hours % 2 != 0) {
+            hours = hours % 12;
+        } else {
             hours = hours / 2;
         }
 

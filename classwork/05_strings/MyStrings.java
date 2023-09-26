@@ -1,0 +1,55 @@
+public class MyStrings
+{
+    public static void main(String[] args)
+    {
+        // Remember the first letter of an String starts at position 0 (ZERO)
+        
+       String msg = "The people who are crazy enough to think they can change the world are the ones who do."; 
+       System.out.println("My message:\n" + msg);
+
+       // Print the length of msg
+       System.out.println(msg.length());
+       
+       String firstSubs = msg.substring(4, 10);
+       System.out.println("msg.substring(4, 10): " + firstSubs);
+       // What is the output?
+       // people
+       // Are characters 4 and 10 included?
+       // character 4 is included, but character 10 is not
+       // Print the lenght of firstSub
+       System.out.println(firstSubs.length());
+
+       String secondSubs = msg.substring(41);
+       System.out.println("msg.substring(41): " + secondSubs);
+       // What is the output?
+       // they can change the world are the ones who do.
+       // Is the character 41 included?
+       // yes
+       // Print the lenght of secodSubs
+       System.out.println(secondSubs.length());
+       
+       // Get and print the word people
+       System.out.println(firstSubs);
+        
+       // Get and print the last three characters of str
+       System.out.println("firstSubs: " + firstSubs.substring(3, 6));
+       System.out.println("secondSubs: " + secondSubs.substring(43, 46));
+
+       System.out.println("firstSubs.equals(secondSubs): " + firstSubs.equals(secondSubs));
+        // What is the result of the comparisson?
+        // false
+        // Create a new String object newStr and assign a value. Requirement: firstSubs.equals(newStr) should be True
+        String newStr = "people";
+        // REMEMBER DO NOT USE == TO COMPARE STRINGS
+
+        System.out.println( "msg.charAt(0) is: " + msg.charAt(0));
+        // What is the output?
+        // T
+        // Print the last character of msg using the method charAt()
+        System.out.println(msg.charAt(86));
+
+        // YOU CAN COMPARE CHARACTERS USING ==
+        System.out.println("msg.charAt(0) == \'A\': ");
+        System.out.println(msg.charAt(0) == 'A'); 
+    }
+}

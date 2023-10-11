@@ -16,10 +16,4 @@ public class ArrayPractice {
     public static void updateValue(int[][] arr, int row, int col, int value) {
         arr[row][col] = value;
     }
-    
-    
-    
-    public static void print(int[][] array) {
-
-    }
 }

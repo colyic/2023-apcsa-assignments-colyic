@@ -2,11 +2,13 @@ import java.util.Arrays;
 
 public class TwoDArrayPractice {
     public static void main(String[] args) {
-        int[][] arr1 = {{8, 4, 2}, {1, 0, 9}, {5, 7, 8}};
-        int[][] arr2 = {{2, 4}, {1, 4, 2, 7}, {1}};
+        int[][] arr1 = {{8, 4, 2}, {1, 0, 9}, {5, 7, 8}}; 
+        int[][] arr2 = {{1, 2, 5}, {0, 3, 6}, {7, 3, 2}}; 
 
         // Create test cases here.
         rowSwap(arr1, 0, 1);
+        colSwap(arr2, 0, 1); 
+        System.out.println(Arrays.deepToString(fillRows("Happy Halloween", 3, 4)));
         
         // Print the status of your 2D array before and after
         // invoking a method. You will need to add a print() method
@@ -23,15 +25,23 @@ public class TwoDArrayPractice {
         System.out.println(Arrays.deepToString(array));
     }
 
-  
     /**
      * Swaps all values in the specified 2 columns of array.
      */
-    public static void colSwap(int[][] array, int colAIndex, int colBIndex)
-    {
-        // Your code her
-    }
+    public static void colSwap(int[][] array, int colAIndex, int colBIndex) {
+        int[] temp = new int[array.length];
 
+        for (int i = 0; i < array.length; i++) {
+            temp[i] = array[i][colAIndex];
+        }
+
+        for (int i = 0; i < array.length; i++) {
+            array[i][colAIndex] = array[i][colBIndex];
+            array[i][colBIndex] = temp[i];
+        }
+
+        System.out.println(Arrays.deepToString(array));
+    }
   
     /*
      * Returns an array with the specified number of rows and columns
@@ -58,8 +68,16 @@ public class TwoDArrayPractice {
       null    null    null    null
 
      */
-    public static String[][] fillRows(String str, int rows, int cols)
-    {
-        return null; // replace this with your 2D array
+    public static String[][] fillRows(String str, int rows, int cols) {
+        String[][] arr = new String[rows][cols];
+        int counter = 0;
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                arr[i][j] = "" + str.charAt(counter);
+                counter++;
+            }
+        }
+        return arr;
     }
 }    

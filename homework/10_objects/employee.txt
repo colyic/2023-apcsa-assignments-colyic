@@ -1,0 +1,6 @@
+1. What instance variables should the Employee class have?
+The Employee class should have instance variables: name, age, dateOfBirth, citizenshipStatus, and phoneNumber.
+
+2. What do the instance variables represent? What are the types of those instance variables? What methods would you implement in your Employee class?
+They each represent information that an employer would be expected to know about an employee. name, dateOfBirth, and citizenshipStatus would be Strings, while age and phoneNumber would be integers. You can implement methods like getAge(), getName(), or getCitizenship().
+

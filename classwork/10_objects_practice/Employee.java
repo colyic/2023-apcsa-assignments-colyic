@@ -13,8 +13,8 @@ public class Employee {
         salary = mySalary;
     }
 
-    public Employee(int myAge) {
-        age = myAge;
+    public Employee(int age) {
+        this.age = age;
     }
 
     public String getName() {

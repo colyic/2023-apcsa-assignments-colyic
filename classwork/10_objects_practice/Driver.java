@@ -5,5 +5,8 @@ public class Driver {
         employee1.setName("Bobby");
         System.out.println(employee1.getName());
         Employee.print();
+
+        Employee employee2 = new Employee(55);
+        System.out.println(employee2.getAge());
     }
 }

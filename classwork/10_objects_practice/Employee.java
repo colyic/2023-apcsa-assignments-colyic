@@ -7,16 +7,17 @@ public class Employee {
 
     }
 
-    public Employee(int myAge, String myName, int mySalary) {
-        age = myAge;
-        name = myName;
-        salary = mySalary;
+    public Employee(int age, String name, int salary) {
+        this.age = age;
+        this.name = name;
+        this.salary = salary;
     }
 
     public Employee(int age) {
         this.age = age;
     }
 
+    // getters
     public String getName() {
         return name;
     }
@@ -25,11 +26,22 @@ public class Employee {
         return age;
     }
 
-    public void setName(String myName) {
-        name = myName;
+    // setters
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public static void print() {
-        System.out.println("hello");
+    public void printName() {
+        System.out.println(name);
+    }
+
+    public void printDescription() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Salary: " + salary);
+    }
+
+    public static void welcomeMsg() {
+        System.out.println("Welcome");
     }
 }

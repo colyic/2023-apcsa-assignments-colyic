@@ -1,10 +1,16 @@
 public class Driver {
-    public static void main(String[] args) {
+    public static double distance(Point a, Point b) {
+        return Point.distance(a, b);
+    }
+
+    public static void main(String[]args){
         Point point1 = new Point(4, 6);
-        Point point2 = new Point(2, 8);
-        // System.out.println(distance(point1, point2));
-        // System.out.println(Point.distance(point1, point2));
-        System.out.println(point1.distanceTo(point2)); 
+        Point point2 = new Point(-2, 4);
+        Point point3 = new Point(point1);
+
+        System.out.println(distance(point1, point2));
+        System.out.println(Point.distance(point1, point2));
+        System.out.println(point3.distanceTo(point2));
     }
 }
 

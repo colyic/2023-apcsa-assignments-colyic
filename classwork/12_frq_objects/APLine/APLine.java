@@ -1,7 +1,7 @@
 public class APLine {
-    private int a, b, c;
+    private double a, b, c;
 
-    public APLine(int a, int b, int c) {
+    public APLine(double a, double b, double c) {
         this.a = a;
         this.b = b;
         this.c = c;

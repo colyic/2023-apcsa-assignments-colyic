@@ -8,11 +8,9 @@ public class Driver {
         double slope2 = line2.getSlope();        // slope2 is assigned 0.625
         boolean onLine2 = line2.isOnLine(5, -2); // false because -25(5) + 40(-2) + 30 != 0
 
-        System.out.println(line1);
         System.out.println(slope1);
         System.out.println(onLine1);
 
-        System.out.println(line2);
         System.out.println(slope2);
         System.out.println(onLine2);
     }

@@ -3,11 +3,10 @@ public class SuperArray {
     private String[] data;
 
     public SuperArray() {
-        data = new String[size];
     }
 
     public SuperArray(int initialCapacity) {
-        data = new String[size];
+        data = new String[initialCapacity];
     }
 
     public void add(String str) {

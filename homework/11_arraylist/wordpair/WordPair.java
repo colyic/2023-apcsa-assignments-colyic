@@ -1,4 +1,4 @@
- class WordPair {
+public class WordPair {
      private String word1;
      private String word2;
 

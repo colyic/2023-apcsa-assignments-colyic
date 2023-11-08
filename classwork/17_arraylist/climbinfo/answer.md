@@ -1,0 +1,1 @@
+Yes, when it is in alphabetical order it will work because it compares the name at the current index to the name before it, and increments numNames if it is not the same. That means that it will only increment if a distinct name appears.

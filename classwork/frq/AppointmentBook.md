@@ -1,7 +1,4 @@
-public class AppointmentBook {
-    // 8 periods (1-8)
-    // duration (0 - 59 minutes)
-    
+public class AppointmentBook {    
     public int findFreeBlock(int period, int duration) {
         int count = 0;
         
@@ -20,7 +17,7 @@ public class AppointmentBook {
     }
 
     public boolean makeAppointment(int startPeriod, int endPeriod, int duration) {
-        for(int i = startPeriod; i < endPeriod; i++) {
+        for(int i = startPeriod; i <= endPeriod; i++) {
             if (findFreeBlock(i, duration) != -1) {
                 reserveBlock(i, findFreeBlock(i, duration), duration);
                 return true;

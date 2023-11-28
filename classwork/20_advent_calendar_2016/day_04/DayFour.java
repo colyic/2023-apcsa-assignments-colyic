@@ -26,6 +26,10 @@ public class DayFour {
                     
                     count.remove("-");
                 }
+
+                for (HashMap.Entry<String, Integer> entry : count.entrySet()) {
+                    
+                }
             
                 System.out.println(count);
             }

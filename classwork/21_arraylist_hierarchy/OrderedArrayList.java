@@ -10,13 +10,24 @@ public class OrderedArrayList<T extends Comparable> extends NoNullArrayList<T> {
     @Override
     public boolean add(T t) {
         for (int i = 0; i < this.size(); i++) {
-            return true;
+            if (t.compareTo(this.get(i)) < 0) {
+                super.add(i, t);
+                return true;
+            }
         }
+        super.add(t);
+        return true;
+    }
+
+    @Override 
+    public void add(int index, T t) {
+        add(t);
     }
 
     @Override
     public T set(int index, T t) {
-        super.set(index, t);
+        remove(index);
+        add(t);
         return t;
     }
 }

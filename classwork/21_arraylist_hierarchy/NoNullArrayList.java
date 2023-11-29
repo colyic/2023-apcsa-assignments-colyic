@@ -18,12 +18,21 @@ public class NoNullArrayList<T> extends ArrayList<T> {
         throw new IllegalArgumentException();
     }
 
+    @Override 
+    public void add(int index, T t) {
+        if (t != null) {
+            super.add(index, t);
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
+
     @Override
     public T set(int index, T t) {
         if (t != null) {
-            T 
+            T old = super.get(index);
             super.set(index, t);
-            return t;
+            return old;
         }
         throw new IllegalArgumentException();
     }

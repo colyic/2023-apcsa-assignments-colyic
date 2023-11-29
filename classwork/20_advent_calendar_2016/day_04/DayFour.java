@@ -2,6 +2,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.Scanner;
+import java.util.TreeMap;
 
 public class DayFour {
     public static void main(String[] args) {
@@ -27,11 +28,10 @@ public class DayFour {
                     count.remove("-");
                 }
 
-                for (HashMap.Entry<String, Integer> entry : count.entrySet()) {
-                    
-                }
+                TreeMap<String, Integer> sorted = new TreeMap<>();
+                sorted.putAll(count);
             
-                System.out.println(count);
+                System.out.println(sorted);
             }
         } catch (FileNotFoundException e) {
             e.printStackTrace();

@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.TreeMap;
@@ -15,6 +16,7 @@ public class DayFour {
             while (input.hasNextLine()) {
                 String line = input.nextLine();
                 HashMap<String, Integer> count = new HashMap<String, Integer>();
+                ArrayList<Object[]> arr = new ArrayList<>();
                 
                 for (int i = 0; i < line.length() - 11; i++) {
                     String letter = "" + line.charAt(i);
@@ -28,10 +30,9 @@ public class DayFour {
                     count.remove("-");
                 }
 
-                TreeMap<String, Integer> sorted = new TreeMap<>();
-                sorted.putAll(count);
-            
-                System.out.println(sorted);
+                for (int i = 0; i < count.size(); i++) {
+                }
+                
             }
         } catch (FileNotFoundException e) {
             e.printStackTrace();

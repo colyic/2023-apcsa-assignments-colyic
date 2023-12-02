@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class ClimbingClub {
     /** The list of climbs completed by members of the club.
@@ -36,25 +37,15 @@ public class ClimbingClub {
 
     /** @return the number of distinct names in the list of climbs */
     public int distinctPeakNames() { /* implementation shown in directions file */
-        if (climbList.size() == 0) {
-          return 0;
-        }
+      ArrayList<String> distinctPeaks = new ArrayList<>();
 
-        ClimbInfo currInfo = climbList.get(0);
-        String prevName = currInfo.getName();
-        String currName = null;
-        int numNames = 1;
-
-        for (int k = 1; k < climbList.size(); k++) {
-          currInfo = climbList.get(k);
-          currName = currInfo.getName();
-
-          if (prevName.compareTo(currName) != 0) {
-            numNames++;
-            prevName = currName;
+      for (int i = 0; i < climbList.size(); i++) {
+        for (int j = 0; j < distinctPeaks.size(); j++) {
+          if (climbList.get(i).getName() == distinctPeaks.get(j)) {
+            continue;
           }
         }
-        return numNames;
+      }
     }
 
     public String toString() {

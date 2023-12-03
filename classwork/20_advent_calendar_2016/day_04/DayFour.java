@@ -45,12 +45,12 @@ public class DayFour {
                                 cond = false;
                                 break;
                             } 
-                            // else if (entry.getValue() == value) {
-                            //     if (key.compareTo(entry.getKey()) > 0) {
-                            //         arr.add(i, new Object[]{entry.getKey(), entry.getValue()});
-                            //         break;
-                            //     }
-                            // }
+                            else if (entry.getValue() == value) {
+                                if (key.compareTo(entry.getKey()) > 0) {
+                                    arr.add(i, new Object[]{entry.getKey(), entry.getValue()});
+                                    break;
+                                }
+                            }
                         }
 
                         if (cond == true) {
@@ -67,13 +67,6 @@ public class DayFour {
                 for (int i = 0; i < arr.size(); i++) {
                     newCheckSum += arr.get(i)[0];
                 }
-
-                // for (int i = 0; i < arr.size(); i++) {
-                //     System.out.println(Arrays.toString(arr.get(i)));
-                // }
-
-                System.out.println(checkSum);
-                System.out.println(newCheckSum);
 
                 boolean bool = true;
 

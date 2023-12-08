@@ -4,8 +4,7 @@ import java.util.Random;
 public class Sort {
     public static void main(String[] args) {
         Random rand = new Random();
-        // int[] arr = {rand.nextInt(100), rand.nextInt(100), rand.nextInt(100), rand.nextInt(100), rand.nextInt(100)};
-        int[] arr = {3, 2, 1};
+        int[] arr = {rand.nextInt(100), rand.nextInt(100), rand.nextInt(100), rand.nextInt(100), rand.nextInt(100)};
 
         System.out.println(Arrays.toString(arr));
         SelectionSort(arr);
@@ -33,6 +32,7 @@ public class Sort {
     }
 
     public static void SelectionSort(int[] data) {
+        boolean swapped = false;
         int index = 0;
         int min = data[index];
         int minIndex = index;
@@ -41,9 +41,11 @@ public class Sort {
             if (min > data[i]) {
                 min = data[i];
                 minIndex = i;
+
+                swapped = true;
             }
             
-            if (i == data.length - 1) {
+            if (i == data.length - 1 && swapped == true) {
                 int placeholder = data[index];
 
                 data[index] = min;
@@ -53,7 +55,7 @@ public class Sort {
                 i = index;
 
                 min = data[index];
-                System.out.println(Arrays.toString(data));
+                swapped = false;
             }
         }
     }

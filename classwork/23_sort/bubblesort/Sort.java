@@ -5,9 +5,10 @@ public class Sort {
     public static void main(String[] args) {
         Random rand = new Random();
         int[] arr = {rand.nextInt(100), rand.nextInt(100), rand.nextInt(100), rand.nextInt(100), rand.nextInt(100)};
+        // int[] arr = {3, 2, 1};
 
         System.out.println(Arrays.toString(arr));
-        SelectionSort(arr);
+        InsertionSort(arr);
         System.out.println(Arrays.toString(arr));
     }
 
@@ -32,7 +33,6 @@ public class Sort {
     }
 
     public static void SelectionSort(int[] data) {
-        boolean swapped = false;
         int index = 0;
         int min = data[index];
         int minIndex = index;
@@ -41,11 +41,9 @@ public class Sort {
             if (min > data[i]) {
                 min = data[i];
                 minIndex = i;
-
-                swapped = true;
             }
             
-            if (i == data.length - 1 && swapped == true) {
+            if (i == data.length - 1) {
                 int placeholder = data[index];
 
                 data[index] = min;
@@ -55,7 +53,24 @@ public class Sort {
                 i = index;
 
                 min = data[index];
-                swapped = false;
+                System.out.println(Arrays.toString(data));
+            }
+        }
+    }
+
+    public static void InsertionSort(int[] data) {
+        for (int i = 0; i < data.length; i++) {
+            int key = data[i];
+
+            for (int j = 0; j < i; j++) {
+                if (key < data[j]) {
+                    for (int x = i; x > j; x--) {
+                        data[x] = data[x - 1];
+                    }
+
+                    data[j] = key;
+                    break;
+                }
             }
         }
     }

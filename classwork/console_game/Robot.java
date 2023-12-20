@@ -42,33 +42,37 @@ public class Robot extends Adventurer {
         int damage = (int) Math.random() * 30;
         other.applyDamage(damage);
 
-        return getName() + " pecked at " + other.getName() + ", " + "dealing" + damage + "HP damage!";
+        if (damage == 0) {
+            return "Oops! " + getName() + " missed";
+        } else {
+            return getName() + " shot a cube at " + other.getName() + ", " + "dealing" + damage + "HP damage!";
+        }
     }
 
     @Override
     public String support(Adventurer other) {
-        other.restoreSpecial(5);
-        setSpecial(getSpecial() - 5);
-        return "Restored " + 5 + " " + other.getSpecialName() + " to " + other.getName();
+        other.restoreSpecial(1);
+        setSpecial(getSpecial() - 1);
+        return "Restored " + 1 + " " + other.getSpecialName() + " to " + other.getName();
     }
 
     @Override
     public String support() {
-        restoreSpecial(5);
+        restoreSpecial(1);
         setHP(getHP() + 1);
-        return getName() + " found 5 breadcrumbs on the floor and took a powernap";
+        return getName() + " found a charging port and cooled off";
     }
 
     @Override
     public String specialAttack(Adventurer other) {
         if (getSpecial() >= 10) {
             setSpecial(getSpecial() - 10);
-            int damage = (int) Math.random() * 10 + 15;
+            int damage = (int) Math.random() * 10 + 20;
             other.applyDamage(damage);
 
-            return getName() + " summoned their pigeon flock to attack " + other.getName() + ", " + "dealing" + damage + "HP damage!"; 
+            return getName() + " shot lasers at " + other.getName() + ", " + "dealing" + damage + "HP damage!"; 
         } else {
-            return "Not enough breadcrumbs";
+            return "Not enough battery";
         }
     }
 }

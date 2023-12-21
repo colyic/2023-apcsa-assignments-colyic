@@ -18,6 +18,11 @@ public class Human extends Adventurer {
     }
 
     @Override
+    public String getSpecies() {
+        return "Human";
+    }
+
+    @Override
     public String getSpecialName() {
         return "Ammo";
     }
@@ -39,7 +44,7 @@ public class Human extends Adventurer {
 
     @Override
     public String attack(Adventurer other) {
-        int damage = (int) Math.random() * 10;
+        int damage = (int) (Math.random() * 10);
         other.applyDamage(damage);
 
         return getName() + " attacked " + other.getName() + ", " + "dealing" + damage + "HP damage!";
@@ -55,7 +60,7 @@ public class Human extends Adventurer {
     @Override
     public String support() {
         restoreSpecial(2);
-        setHP(getHP() + 1);
+        setHP(getHP() + 5);
         return getName() + " found 2 ammo on the floor and ate a piece of food";
     }
 
@@ -63,7 +68,7 @@ public class Human extends Adventurer {
     public String specialAttack(Adventurer other) {
         if (getSpecial() >= 10) {
             setSpecial(getSpecial() - 10);
-            int damage = (int) Math.random() * 10 + 10;
+            int damage = (int) (Math.random() * 10 + 10);
             other.applyDamage(damage);
 
             return getName() + " unleashed a barrage of bullets at " + other.getName() + ", " + "dealing" + damage + "HP damage!"; 

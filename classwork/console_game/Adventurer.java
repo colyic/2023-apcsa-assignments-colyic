@@ -17,6 +17,8 @@ public abstract class Adventurer {
         this.maxHP = hp;
     }
 
+    public abstract String getSpecies();
+
     //concrete method written using abstract methods.
     //refill special resource by amount, but only up to at most getSpecialMax()
     public int restoreSpecial(int n){

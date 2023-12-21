@@ -18,6 +18,11 @@ public class Robot extends Adventurer {
     }
 
     @Override
+    public String getSpecies() {
+        return "Robot";
+    }
+
+    @Override
     public String getSpecialName() {
         return "Battery";
     }
@@ -39,7 +44,7 @@ public class Robot extends Adventurer {
 
     @Override
     public String attack(Adventurer other) {
-        int damage = (int) Math.random() * 30;
+        int damage = (int) (Math.random() * 30);
         other.applyDamage(damage);
 
         if (damage == 0) {
@@ -67,7 +72,7 @@ public class Robot extends Adventurer {
     public String specialAttack(Adventurer other) {
         if (getSpecial() >= 10) {
             setSpecial(getSpecial() - 10);
-            int damage = (int) Math.random() * 10 + 20;
+            int damage = (int) (Math.random() * 10 + 20);
             other.applyDamage(damage);
 
             return getName() + " shot lasers at " + other.getName() + ", " + "dealing" + damage + "HP damage!"; 

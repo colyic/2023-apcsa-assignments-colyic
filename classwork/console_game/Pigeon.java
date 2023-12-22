@@ -47,21 +47,21 @@ public class Pigeon extends Adventurer {
         int damage = (int) (Math.random() * 10 + 5);
         other.applyDamage(damage);
 
-        return getName() + " pecked at " + other.getName() + ", " + "dealing " + damage + "HP damage!";
+        return getName() + " pecked at " + other.getName() + ", dealing " + damage + "HP damage!\n";
     }
 
     @Override
     public String support(Adventurer other) {
         other.restoreSpecial(5);
         setSpecial(getSpecial() - 5);
-        return "Restored " + 5 + " " + other.getSpecialName() + " to " + other.getName();
+        return "Restored " + 5 + " " + other.getSpecialName() + " to " + other.getName() + "\n";
     }
 
     @Override
     public String support() {
         restoreSpecial(5);
         setHP(getHP() + 5);
-        return getName() + " found 5 breadcrumbs on the floor and took a powernap";
+        return getName() + " found 5 breadcrumbs on the floor and took a powernap\n";
     }
 
     @Override
@@ -71,9 +71,9 @@ public class Pigeon extends Adventurer {
             int damage = (int) (Math.random() * 10 + 15);
             other.applyDamage(damage);
 
-            return getName() + " summoned their pigeon flock to attack " + other.getName() + ", " + "dealing " + damage + "HP damage!"; 
+            return getName() + " summoned their pigeon flock to attack " + other.getName() + ", dealing " + damage + "HP damage!\n"; 
         } else {
-            return "Not enough breadcrumbs";
+            return "Not enough breadcrumbs\n";
         }
     }
 }

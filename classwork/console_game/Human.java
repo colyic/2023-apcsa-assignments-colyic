@@ -47,21 +47,21 @@ public class Human extends Adventurer {
         int damage = (int) (Math.random() * 10);
         other.applyDamage(damage);
 
-        return getName() + " attacked " + other.getName() + ", " + "dealing" + damage + "HP damage!";
+        return getName() + " attacked " + other.getName() + ", dealing " + damage + "HP damage!\n";
     }
 
     @Override
     public String support(Adventurer other) {
         other.restoreSpecial(2);
         setSpecial(getSpecial() - 2);
-        return "Restored " + 2 + " " + other.getSpecialName() + " to " + other.getName();
+        return "Restored " + 2 + " " + other.getSpecialName() + " to " + other.getName() + "\n";
     }
 
     @Override
     public String support() {
         restoreSpecial(2);
         setHP(getHP() + 5);
-        return getName() + " found 2 ammo on the floor and ate a piece of food";
+        return getName() + " found 2 ammo on the floor and ate a piece of food\n";
     }
 
     @Override
@@ -71,9 +71,9 @@ public class Human extends Adventurer {
             int damage = (int) (Math.random() * 10 + 10);
             other.applyDamage(damage);
 
-            return getName() + " unleashed a barrage of bullets at " + other.getName() + ", " + "dealing" + damage + "HP damage!"; 
+            return getName() + " unleashed a barrage of bullets at " + other.getName() + ", dealing " + damage + "HP damage!\n"; 
         } else {
-            return "Not enough ammo";
+            return "Not enough ammo\n";
         }
     }
 }

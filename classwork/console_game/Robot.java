@@ -48,9 +48,9 @@ public class Robot extends Adventurer {
         other.applyDamage(damage);
 
         if (damage == 0) {
-            return "Oops! " + getName() + " missed";
+            return "Oops! " + getName() + " missed\n";
         } else {
-            return getName() + " shot a cube at " + other.getName() + ", dealing " + damage + "HP damage!";
+            return getName() + " shot a cube at " + other.getName() + ", dealing " + damage + "HP damage!\n";
         }
     }
 
@@ -58,14 +58,14 @@ public class Robot extends Adventurer {
     public String support(Adventurer other) {
         other.restoreSpecial(1);
         setSpecial(getSpecial() - 1);
-        return "Restored " + 1 + " " + other.getSpecialName() + " to " + other.getName();
+        return "Restored " + 1 + " " + other.getSpecialName() + " to " + other.getName() + "\n";
     }
 
     @Override
     public String support() {
         restoreSpecial(1);
         setHP(getHP() + 1);
-        return getName() + " found a charging port and cooled off";
+        return getName() + " found a charging port and cooled off\n";
     }
 
     @Override
@@ -75,9 +75,9 @@ public class Robot extends Adventurer {
             int damage = (int) (Math.random() * 10 + 20);
             other.applyDamage(damage);
 
-            return getName() + " shot lasers at " + other.getName() + ", dealing " + damage + "HP damage!"; 
+            return getName() + " shot lasers at " + other.getName() + ", dealing " + damage + "HP damage!\n"; 
         } else {
-            return "Not enough battery";
+            return "Not enough battery\n";
         }
     }
 }

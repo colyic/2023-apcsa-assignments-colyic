@@ -50,7 +50,7 @@ public class Robot extends Adventurer {
         if (damage == 0) {
             return "Oops! " + getName() + " missed";
         } else {
-            return getName() + " shot a cube at " + other.getName() + ", " + "dealing" + damage + "HP damage!";
+            return getName() + " shot a cube at " + other.getName() + ", dealing " + damage + "HP damage!";
         }
     }
 
@@ -75,7 +75,7 @@ public class Robot extends Adventurer {
             int damage = (int) (Math.random() * 10 + 20);
             other.applyDamage(damage);
 
-            return getName() + " shot lasers at " + other.getName() + ", " + "dealing" + damage + "HP damage!"; 
+            return getName() + " shot lasers at " + other.getName() + ", dealing " + damage + "HP damage!"; 
         } else {
             return "Not enough battery";
         }

@@ -56,7 +56,7 @@ public class Game {
             input.nextLine();
 
             makeSelection(playerOne, playerTwo, playerOneChoice);
-1
+
             display(playerOne);
             display(playerTwo);
 

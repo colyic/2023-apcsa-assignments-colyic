@@ -1,8 +1,6 @@
-import java.util.Arrays;
-
 public class Partition {
     public static void main(String[] args) {
-        int[] arr = {1, 5, 7, 2, 4};
+        int[] arr = {10, 2, 1, 6, 7, 2, 3};
 
         System.out.println(partition(arr, 0, arr.length - 1));
     }    
@@ -10,34 +8,31 @@ public class Partition {
     public static int partition(int[] data, int start, int end) {
         int index = (int) (Math.random() * data.length);
         int pivot = data[index];
-        System.out.println("pivot: " + pivot);
 
         if (index != 0) {
             data[index] = data[start];
             data[0] = pivot;
-        }
+        } 
 
-        int left = start + 1;
         int right = end;
 
-        for (int i = left; i <= right; i++) {
-            if (data[i] > pivot) {
+        for (int left = start + 1; left <= end; left++) {
+            if (data[left] > pivot) {
                 int temp = data[right];
-                data[right] = data[i];
-                data[i] = temp;
+                data[right] = data[left];
+                data[left] = temp;
+
                 right--;
-            } else {
-                left++;
-            }
+                left--;
+            } 
 
             if (left == right) {
                 data[0] = data[left];
                 index = left;
-                data[index] = pivot;
-                System.out.println(Arrays.toString(data));
+                data[left] = pivot;
                 return index;
             }
         }
-        return index;
+        return -1;
     }
 }

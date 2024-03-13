@@ -1,27 +1,40 @@
+import java.util.Arrays;
+
 public class Quick {
     public static void main(String[] args) {
-        int[] arr = {10, 2, 1, 6, 7, 2, 3};
+        int[] arr = {2, 1, 4, 5, 7};
 
-        System.out.println(quickSelect(arr, 2, 0, arr.length - 1));
+        quickSort(arr, 0, arr.length - 1);
+        System.out.println(Arrays.toString(arr));
     }
+
+    public static void quickSort(int[] data, int start, int end) {
+        int pivot = partition(data, start, end);
+
+        if (end - start > 0) {
+            partition(data, start, pivot - 1);
+            partition(data, pivot + 1, end);
+        }
+    }
+
     public static int quickSelect(int[] data, int k, int start, int end) {
         int pivot = partition(data, start, end);
 
-        if (pivot >= k) {
-            quickSelect(data, k, start, k - 1);
-        } else if (pivot <= k) {
-            quickSelect(data, k, k, end);
+        if (pivot > k - 1) {
+            quickSelect(data, k, start, pivot - 1);
+        } else if (pivot < k - 1) {
+            quickSelect(data, k, pivot + 1, end);
         }
-        return k - 1;
+        return data[k - 1]; 
     }
 
     public static int partition(int[] data, int start, int end) {
-        int index = (int) (Math.random() * data.length);
+        int index = start + (int) (Math.random() * (end - start + 1));
         int pivot = data[index];
 
-        if (index != 0) {
+        if (index != start) {
             data[index] = data[start];
-            data[0] = pivot;
+            data[start] = pivot;
         }
 
         int right = end;
@@ -37,7 +50,7 @@ public class Quick {
             } 
 
             if (left == right) {
-                data[0] = data[left];
+                data[start] = data[left];
                 index = left;
                 data[left] = pivot;
                 return index;

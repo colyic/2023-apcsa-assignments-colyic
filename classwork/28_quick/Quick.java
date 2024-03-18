@@ -11,7 +11,7 @@ public class Quick {
     public static void quickSort(int[] data, int start, int end) {
         int pivot = partition(data, start, end);
 
-        if (end - start > 0) {
+        if (start < end) {
             partition(data, start, pivot - 1);
             partition(data, pivot + 1, end);
         }

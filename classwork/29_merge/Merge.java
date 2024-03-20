@@ -7,7 +7,7 @@ public class Merge {
 
         System.out.println(Arrays.toString(merge(left, right)));
 
-        int[] arr = {38, 27, 43, 3, 9, 82, 10};
+        int[] arr = {38, 27, 43, 3, 9, 82, 10, 1};
         System.out.println(Arrays.toString(mergeSort(arr)));
     }
 
@@ -42,12 +42,26 @@ public class Merge {
             int[] leftData;
             int[] rightData;
 
-            if (data.length % 2 == 0) {
-                leftData = new int[data.length / 2];
-                rightData = new int[data.length / 2];
-            } else {
-                leftData = new int[data.length / 2 + 1];
-                rightData = new int[data.length / 2 - 1];
+            int leftLength = 0;
+            int rightLength = 0;
+
+            for (int i = 0; i < data.length; i++) {
+                if (i < data.length / 2) {
+                    leftLength++;
+                } else {
+                    rightLength++;
+                }
+            }
+
+            leftData = new int[leftLength];
+            rightData = new int[rightLength];
+
+            for (int i = 0; i < data.length; i++) {
+                if (i < data.length / 2) {
+                    leftData[i] = data[i];
+                } else {
+                    rightData[i - leftLength] = data[i];
+                }
             }
 
             int[] left = mergeSort(leftData);

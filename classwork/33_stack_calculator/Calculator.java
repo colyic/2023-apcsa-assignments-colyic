@@ -1,9 +1,10 @@
+import java.util.EmptyStackException;
 import java.util.Scanner;
 import java.util.Stack;
 
 public class Calculator {
     public static void main(String[] args) {
-        System.out.println(eval("4 7 +"));
+        System.out.println(eval(""));
     }
 
     public static double eval(String expression) {
@@ -17,21 +18,56 @@ public class Calculator {
                 double doubleValue = Double.parseDouble(value);
                 stack.add(doubleValue);
             } catch (NumberFormatException nfe) {
-                if (value.equals("+")) {
-                    stack.add(stack.pop() + stack.pop());
-                } else if (value.equals("-")) {
-                    stack.add(stack.pop() - stack.pop());
-                } else if (value.equals("*")) {
-                    stack.add(stack.pop() * stack.pop());
-                } else if (value.equals("/")) {
-                    stack.add(stack.pop() / stack.pop());
-                } else if (value.equals("%")) {
-                    stack.add(stack.pop() % stack.pop());
+                try {
+                    double valueTwo = stack.pop();
+                    double valueOne = stack.pop();
+
+                    if (value.equals("+")) {
+                        stack.add(valueOne + valueTwo);
+                    } else if (value.equals("-")) {
+                        stack.add(valueOne - valueTwo);
+                    } else if (value.equals("x")) {
+                        stack.add(valueOne * valueTwo);
+                    } else if (value.equals("/")) {
+                        stack.add(valueOne / valueTwo);
+                    } else if (value.equals("%")) {
+                        stack.add(valueOne % valueTwo);
+                    }
+                } catch (EmptyStackException e) {
+                    throw new IllegalArgumentException("not enough operands");
                 }
             }
         }
 
         input.close();
-        return stack.pop();
+        
+        if (stack.size() == 1) {
+            return stack.pop();
+        } else if (stack.size() == 0) {
+            throw new IllegalArgumentException("not enough operands"); 
+        } else {
+            throw new IllegalArgumentException("too many operands");
+        }
+    }
+
+    public static String infixToPostfix(String infix) {
+        Stack<String> stack = new Stack<String>();
+        Scanner input = new Scanner(infix);
+        String postfix = "";
+
+        while (input.hasNext()) {
+            char charValue = input.next().charAt(0);
+
+            if (Character.isLetter(charValue)) {
+                postfix += charValue + " ";
+            } else if (stack.size() == 0) {
+                stack.add("" + charValue);
+            } else {
+                // stack.add()
+            }
+        }
+
+        input.close();
+        return postfix;
     }
 }

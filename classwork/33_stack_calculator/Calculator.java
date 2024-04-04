@@ -4,7 +4,7 @@ import java.util.Stack;
 
 public class Calculator {
     public static void main(String[] args) {
-        System.out.println(eval(""));
+        System.out.println(infixToPostfix("A * (B + C)"));
     }
 
     public static double eval(String expression) {
@@ -62,12 +62,26 @@ public class Calculator {
                 postfix += charValue + " ";
             } else if (stack.size() == 0) {
                 stack.add("" + charValue);
+            } else if (checkPrecedence(stack.peek()) < checkPrecedence("" + charValue)) {
+                postfix += stack.pop() + " ";
+                stack.add("" + charValue);
             } else {
-                // stack.add()
+                stack.add("" + charValue);
             }
+        }
+
+        for (int i = 0; i < stack.size(); i++) {
+            postfix += stack.pop();
         }
 
         input.close();
         return postfix;
+    }
+
+    public static int checkPrecedence(String operator) {
+        if (operator.equals("*") || operator.equals("/") || operator.equals("%")) {
+            return 0;
+        }
+        return 1;
     }
 }

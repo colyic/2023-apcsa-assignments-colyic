@@ -27,6 +27,11 @@ public class BurnTrees {
         ticks++;
         int size = frontier.size();
 
+        for (int i = 0; i < size; i++) {
+            int[] position = frontier.remove();
+            int posX = position[0];
+            int posY = position[1];
+        }
         // int[][] newMap = map.clone();
 
         // for (int i = 0; i < map.length; i++) {

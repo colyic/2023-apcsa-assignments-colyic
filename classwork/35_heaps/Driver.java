@@ -1,5 +1,6 @@
-public class Driver{
+import java.util.Arrays;
 
+public class Driver{
     public static void main(String[] arg) {
       	// This is a max heap
         MyHeap heap = new MyHeap(14, true);
@@ -11,8 +12,11 @@ public class Driver{
         heap.insert(20);
         heap.insert(15);
 
-        heap.print();
-        System.out.println("The deleted value is " + heap.deleteRoot());
-        heap.print();
+        // heap.print();
+        // heap.deleteRoot();
+        // heap.print();
+
+        int[] sorted = heap.heapSort();
+        System.out.println(Arrays.toString(sorted));
     }
 }

@@ -30,11 +30,46 @@ public class MyHeap {
     }
     
     private void downHeapify(int pos) {
-            // YOUR CODE HERE
+        int leftChild = leftChild(pos);
+        int rightChild = rightChild(pos);
+
+        if (isMaxHeap) {
+            if (leftChild < size && heap[pos] < heap[leftChild]) {
+                swap(pos, leftChild);
+                downHeapify(leftChild);
+            }
+            
+            if (rightChild < size && heap[pos] < heap[rightChild]) {
+                swap(pos, rightChild);
+                downHeapify(rightChild);
+            }
+        } else {
+            if (leftChild < size && heap[pos] > heap[leftChild]) {
+                swap(pos, leftChild);
+                downHeapify(leftChild);
+            }
+            
+            if (rightChild < size && heap[pos] > heap[rightChild]) {
+                swap(pos, rightChild);
+                downHeapify(rightChild);
+            }
+        }
     }
     
     private void upHeapify(int pos) {
-            // YOUR CODE HERE
+        int parent = parent(pos);
+
+        if (isMaxHeap) {
+            if (heap[pos] > heap[parent]) {
+                swap(pos, parent);
+                upHeapify(parent);
+            }
+        } else {
+            if (heap[pos] < heap[parent]) {
+                swap(pos, parent);
+                upHeapify(parent);
+            }
+        }
     }
 
     public void insert(int element) {
@@ -44,16 +79,45 @@ public class MyHeap {
     }
 
     public void print() {
+        int rowSize = 1;
+        int rowIndex = 0;
+        int index = 0;
 
+        while (index < size) {
+            if (rowIndex < rowSize) {
+                System.out.print(heap[index] + " ");
+                index++;
+                rowIndex++;
+            } else {
+                rowSize *= 2;
+                rowIndex = 0;
+                System.out.println();
+            }
+        }
+
+        
     }
 
     public int deleteRoot() {
         int value = heap[0];
 
         swap(0, size - 1);
+        heap[size - 1] = 0;
+        size--;
+
         downHeapify(0);
-        upHeapify(size - 1);
 
         return value;
+    }
+
+    public int[] heapSort() {
+        int[] arr = new int[size];
+        downHeapify(0);
+
+        while (size > 0) {
+            arr[size - 1] = deleteRoot();
+        }
+        
+        return arr;
     }
 }

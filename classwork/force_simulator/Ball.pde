@@ -19,6 +19,7 @@ class Ball {
     velocity.add(acceleration);
     // Every frame of animation should reset the previous accelartion.
     // Otherwise, acceleration will increase after each frame
+    acceleration = new PVector(0, 0);
     velocity.limit(5);
   }
 
@@ -44,8 +45,7 @@ class Ball {
   }
   
   void display() {
-    stroke(1);
-    strokeWeight(2);
+    noStroke();
     fill(c);
     ellipse(location.x, location.y, 50 * mass, 50 * mass);
   }

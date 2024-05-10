@@ -21,7 +21,7 @@ void mouseClicked() {
 
 void draw() {
   // Add a gravity force vector
-  PVector gravity = new PVector(0, 2);
+  PVector gravity = new PVector(0, 0.05);
   // Apply the gravity force to your objects (ball) considering the mass
   // If you right-click on the sketch create a wind vectpr and apply this force to your objects
   

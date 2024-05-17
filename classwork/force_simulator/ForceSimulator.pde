@@ -10,11 +10,11 @@ void mouseClicked() {
     float x = mouseX;
     float y = height / 2;
     // First test with these values
-    float xVel = 0;
-    float yVel = 2;
+    //float xVel = 0;
+    //float yVel = 2;
     // When your code is working you may try with random velocities
-    //  float xVel = random(-3, 3); 
-    // float yVel = random(-3, 3);
+    float xVel = random(-3, 3); 
+    float yVel = random(-3, 3);
     ballList.add(new Ball(x, y, xVel, yVel));
   }
 }
